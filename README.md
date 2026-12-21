@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# The Blog
 
-## Getting Started
+The Blog is a responsive personal blog built with Next.js, React and Tailwind CSS. The design is inspired by the [Figma community template](https://www.figma.com/design/19FOdMgw20vtu04PRVkhYH/The-Blog---A-Web-Personal-Blog--Community-?node-id=614-352).
 
-First, run the development server:
+## Features
+
+- Featured and recent posts with images, dates and topic tags
+- Article pages and filtering by topic
+- Light and dark themes with saved preferences
+- About, Projects and Newsletter pages
+- Responsive navigation for desktop and mobile
+- Newsletter registration with email validation and duplicate handling
+
+## Getting started
+
+Install Node.js 20.9 or later, then install the dependencies and start the development server.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+src/app/
+  page.js                 Home page and topic filters
+  layout.js               Shared page layout
+  globals.css             Styles and responsive layouts
+  data.js                 Sample articles
+  components/             Header, footer and article cards
+  posts/[slug]/           Article detail pages
+  about-us/               About page
+  projects/               Projects page
+  newsletter/             Newsletter form
+  api/subscribe/          Newsletter registration endpoint
+public/images/            Article images and credits
+```
 
-## Learn More
+## Commands
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run dev     # Start the development server
+npm run build   # Create a production build
+npm run start   # Serve the production build
+npm run lint    # Run ESLint
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Edit `src/app/data.js` to change the sample posts. Images are stored in `public/images/`, with source links in `credits.md`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Newsletter storage
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Registrations are saved to `.data/subscribers.json` on the server. This directory is ignored by Git. The form records signups and does not send emails. For deployment on a server with an ephemeral filesystem, connect the endpoint to persistent storage and an email service as needed.
